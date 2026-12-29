@@ -9,7 +9,7 @@
 
 Use `scrape_search` for a city and `scrape_hotels` for specific property IDs. You can reuse the IDs when you need to check the same hotels again.
 
-[Guide](https://scrapfly.io/blog/posts/how-to-scrape-marriott) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/marriott-scraper.md)
+[Extracted fields](#extracted-fields) · [Guide](https://scrapfly.io/blog/posts/how-to-scrape-marriott) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/marriott-scraper.md)
 
 ## Choose a function
 
@@ -32,6 +32,55 @@ poetry run python run.py scrape_search '{"city": "CITY", "from_date": "FROM_DATE
 The command prints JSON to standard output. Add `> result.json` to save it. A single call can fetch multiple pages and use [API credits](https://scrapfly.io/pricing). Only request data you have permission to access.
 
 If the command reports a missing argument, check the required inputs above. To test the launcher without sending requests, run `python -m unittest -v test_preview`.
+
+## Extracted fields
+
+Each JSON Schema lists common fields. A page may omit some of them.
+
+### `scrape_search`
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "marriott_id": {"type": "string"},
+      "name": {"type": ["string", "null"]},
+      "url": {"type": "string"},
+      "brand": {"type": ["string", "null"]},
+      "latitude": {"type": ["number", "null"]},
+      "longitude": {"type": ["number", "null"]},
+      "lead_price": {"type": ["string", "null"]}
+    }
+  }
+}
+```
+
+<details>
+<summary><code>scrape_hotels</code> · marriott_id, name, url, address</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "marriott_id": {"type": "string"},
+      "name": {"type": ["string", "null"]},
+      "url": {"type": ["string", "null"]},
+      "address": {"type": ["string", "null"]},
+      "city": {"type": ["string", "null"]},
+      "phone": {"type": ["string", "null"]},
+      "check_in": {"type": ["string", "null"]},
+      "check_out": {"type": ["string", "null"]},
+      "parking": {"type": ["array", "null"], "items": {"type": "string"}}
+    }
+  }
+}
+```
+
+</details>
 
 ## Source
 
